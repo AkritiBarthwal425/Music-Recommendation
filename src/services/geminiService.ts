@@ -8,9 +8,9 @@ export interface SongRecommendation {
 }
 
 export async function getMoodRecommendations(mood: string, customVibe: string): Promise<SongRecommendation[]> {
-  let apiKey = process.env.GEMINI_API_KEY;
+  let apiKey = import.meta.env.VITE_GEMINI_API_KEY;
   
-  // Try global window variable if process.env is missing
+  // Try global window variable if environment variable is missing
   if (!apiKey || apiKey === "MY_GEMINI_API_KEY" || apiKey === "") {
     apiKey = (window as any).GEMINI_API_KEY;
   }
